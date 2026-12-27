@@ -29,7 +29,7 @@ Download the APK from the [releases](../../releases). It is the `minimal` flavor
   <img src="docs/unifiedpush/settings-cloud-push.png" width="300" alt="Cloud push screen with ntfy selected and registered with the distributor">
 </p>
 
-Nothing changes on the server side: a stock `mobile_app` integration sends notifications to the endpoint it got from the app. The rate limit setting is hidden while UnifiedPush is selected, because Home Assistant's rate limits only apply to its own push relay.
+Nothing changes on the server side: a stock `mobile_app` integration sends notifications to the endpoint it got from the app. UnifiedPush and the persistent connection work side by side and don't interfere: while the persistent connection is up, Home Assistant delivers through it, and the distributor takes over whenever it's down, so nothing arrives twice. Any persistent connection setting works, from "Always" to "Never"; "Never" saves the most battery and sends everything through the distributor. The rate limit setting is hidden while UnifiedPush is selected, because Home Assistant's rate limits only apply to its own push relay.
 
 Good to know:
 
