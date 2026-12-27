@@ -14,9 +14,40 @@ Download the APK from the [releases](../../releases). It is the `minimal` flavor
 
 - uses its own package ID, `io.homeassistant.companion.android.minimal.unifiedpush`, so it installs next to the official app and has to be set up from scratch
 - is signed with my own key, not Home Assistant's, and updates only when you install a newer release from here
-- needs a UnifiedPush distributor app on the phone; pick it under Settings in the app
+- needs a UnifiedPush distributor app on the phone; pick it in the app as shown under [Setting it up](#setting-it-up)
 - works with a stock Home Assistant server and [ntfy](https://ntfy.sh) as the distributor; the server must be able to reach the ntfy server
 - only partly works with stricter distributors such as Sunup: registering and switching work, but delivery from Home Assistant fails, because Core posts plain JSON to the push endpoint while they require an encrypted WebPush request (RFC 8291). Notifications then only arrive while the app's persistent WebSocket connection is up. The app already hands its WebPush keys to Core, so full support needs a change on the Core side, not in the app
+
+## Setting it up
+
+1. Install a UnifiedPush distributor, for example [ntfy](https://ntfy.sh), and let it run in the background.
+2. In the app, open **Settings → Companion app → Cloud push**.
+3. Pick your distributor. The status underneath changes to "Registered with the distributor" once it has handed out an endpoint, and the app sends that endpoint to Home Assistant with its next registration update.
+
+<p>
+  <img src="docs/unifiedpush/settings-companion-app.png" width="300" alt="Companion app settings with the Cloud push entry under Notifications">
+  <img src="docs/unifiedpush/settings-cloud-push.png" width="300" alt="Cloud push screen with ntfy selected and registered with the distributor">
+</p>
+
+Nothing changes on the server side: a stock `mobile_app` integration sends notifications to the endpoint it got from the app. The rate limit setting is hidden while UnifiedPush is selected, because Home Assistant's rate limits only apply to its own push relay.
+
+Good to know:
+
+- The distributor's server sees the notification content, because Core sends it in plain text. Use a distributor you trust or host one yourself; otherwise stay with the persistent connection.
+- The WebPush keys (`p256dh`, `auth`) are stored encrypted on the phone and excluded from backups.
+- After a force stop, the app only receives notifications again once you've opened it.
+- If the distributor loses its data, the screen may still show the old registration. Pick the distributor again to register anew.
+- ntfy truncates messages at about 4 KB.
+
+## Getting notified about new releases
+
+The app doesn't check for updates itself. Either:
+
+- watch this repository on GitHub with **Watch → Custom → Releases**,
+- add it to [Obtainium](https://github.com/ImranR98/Obtainium) with the repository URL, which also installs updates, or
+- subscribe to the feed [`releases.atom`](../../releases.atom) in a feed reader.
+
+Each release says which upstream state it is based on. Releases update each other in place, so your setup is kept.
 
 ## Building it yourself
 
