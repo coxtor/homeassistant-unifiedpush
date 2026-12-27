@@ -544,11 +544,19 @@ class SettingsFragment(
 
     /**
      * Cloud push is not offered on Automotive: a distributor cannot be installed there, so the
-     * screen would only ever show an empty state.
+     * screen would only ever show an empty state. Only the full flavor can pick Firebase, so the
+     * summary names it only there.
      */
     private fun updateCloudPushPref() {
         findPreference<Preference>("notification_cloud_push")?.let { pref ->
             pref.isVisible = !isAutomotive
+            pref.summary = getString(
+                if (BuildConfig.FLAVOR == "full") {
+                    commonR.string.cloud_push_summary
+                } else {
+                    commonR.string.cloud_push_summary_unifiedpush
+                },
+            )
             pref.setOnPreferenceClickListener {
                 parentFragmentManager.commit {
                     replace(R.id.content, CloudPushSettingFragment::class.java, null)

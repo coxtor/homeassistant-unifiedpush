@@ -178,7 +178,7 @@
     <string name="cloud_push_error_action_required">The distributor needs your attention. Open it and finish the setup, then pick it again here.</string>
     <string name="cloud_push_error_vapid_required">This distributor requires Home Assistant to identify itself to its push server, which Home Assistant does not do. Pick another distributor.</string>
     <string name="cloud_push_firebase">Firebase Cloud Messaging</string>
-    <string name="cloud_push_no_distributor_installed">No UnifiedPush distributor is installed. Install one to receive notifications without Firebase.</string>
+    <string name="cloud_push_no_distributor_installed">No UnifiedPush distributor is installed. Install one, for example ntfy, to receive notifications while the persistent connection is down.</string>
     <string name="cloud_push_state_failed">Registration failed</string>
     <string name="cloud_push_state_firebase">Notifications are delivered through Firebase Cloud Messaging</string>
     <string name="cloud_push_state_no_distributor">The selected distributor is no longer available, so notifications cannot be delivered</string>
@@ -188,6 +188,7 @@
     <string name="cloud_push_state_registering">Waiting for the distributor</string>
     <string name="cloud_push_state_unavailable">The distributor is temporarily unavailable</string>
     <string name="cloud_push_summary">Choose between Firebase and a UnifiedPush distributor</string>
+    <string name="cloud_push_summary_unifiedpush">Choose a UnifiedPush distributor</string>
     <string name="cloud_push_title">Cloud push</string>
     <string name="color_temp">Color temperature: %1$s</string>
     <string name="collapse">Collapse</string>
